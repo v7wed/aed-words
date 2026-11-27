@@ -20,6 +20,9 @@ from aed_words.parse import AmountError, parse_amount
         ("0.5", (0, 50)),
         ("999.99", (999, 99)),
         ("0.00", (0, 0)),
+        ("1,250.50", (1250, 50)),
+        ("1,000,000.05", (1_000_000, 5)),
+        ("999,999,999.99", (999_999_999, 99)),
     ],
 )
 def test_accepts_amounts(text: str, expected: tuple[int, int]) -> None:
@@ -39,8 +42,8 @@ def test_accepts_amounts(text: str, expected: tuple[int, int]) -> None:
         ("12,34", "not a valid amount"),
         ("1,,000", "not a valid amount"),
         ("١٢٥", "not a valid amount"),
-        ("1000000000", "not supported yet"),
-        ("1,000,000,000", "not supported yet"),
+        ("1000000000", "above 999,999,999 dirhams"),
+        ("1,000,000,000", "above 999,999,999 dirhams"),
     ],
 )
 def test_rejects_bad_or_unsupported_amounts(text: str, message: str) -> None:

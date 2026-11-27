@@ -34,6 +34,6 @@ def parse_amount(text: str) -> tuple[int, int]:
 
     if dirhams > MAX_NUMBER:
         raise AmountError(
-            f"amounts above {MAX_NUMBER} dirhams are not supported yet: {text!r}"
+            f"amounts above {MAX_NUMBER:,} dirhams are not allowed: {text!r}"
         )
     return dirhams, fils

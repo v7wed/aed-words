@@ -25,7 +25,7 @@ def test_prints_words(
     [
         ("-5", "negative"),
         ("abc", "not a valid amount"),
-        ("1,000,000,000", "not supported yet"),
+        ("1,000,000,000", "above 999,999,999 dirhams"),
     ],
 )
 def test_bad_input_goes_to_stderr_with_exit_code_2(
