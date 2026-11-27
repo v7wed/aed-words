@@ -3,7 +3,7 @@
 import argparse
 import sys
 
-from aed_words.arabic import DIRHAM, counted
+from aed_words.arabic import amount_words
 from aed_words.parse import AmountError, parse_amount
 
 
@@ -12,14 +12,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="aed-words", description="Write an AED amount in Arabic words."
     )
-    parser.add_argument("amount", help="for example 125")
+    parser.add_argument("amount", help="for example 125.50")
     args = parser.parse_args(argv)
 
     try:
-        dirhams, _fils = parse_amount(args.amount)
+        dirhams, fils = parse_amount(args.amount)
     except AmountError as error:
         print(f"aed-words: {error}", file=sys.stderr)
         return 2
 
-    print(counted(dirhams, DIRHAM))
+    print(amount_words(dirhams, fils))
     return 0

@@ -79,6 +79,15 @@ def counted(n: int, noun: Noun) -> str:
     return f"{number_words(n)} {form}"
 
 
+def amount_words(dirhams: int, fils: int) -> str:
+    """Return the amount in words, leaving out a zero part ("صفر درهم" if both are)."""
+    if not fils:
+        return counted(dirhams, DIRHAM)
+    if not dirhams:
+        return counted(fils, FILS)
+    return f"{counted(dirhams, DIRHAM)} {AND}{counted(fils, FILS)}"
+
+
 def number_words(n: int) -> str:
     """Return n (0–999) in Arabic words, e.g. 125 -> "مئة وخمسة وعشرون"."""
     if not 0 <= n <= MAX_NUMBER:

@@ -11,8 +11,7 @@ AMOUNT_PATTERN = re.compile(r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]{1,2}
 TOO_MANY_DECIMALS_PATTERN = re.compile(r"[0-9,]+\.[0-9]{3,}")
 
 # The dirham limit is whatever arabic.py can write (MAX_NUMBER), so the two
-# cannot drift apart. FILS_SUPPORTED is temporary until the fils feature.
-FILS_SUPPORTED = False
+# cannot drift apart.
 
 
 class AmountError(ValueError):
@@ -37,6 +36,4 @@ def parse_amount(text: str) -> tuple[int, int]:
         raise AmountError(
             f"amounts above {MAX_NUMBER} dirhams are not supported yet: {text!r}"
         )
-    if fils and not FILS_SUPPORTED:
-        raise AmountError(f"fils are not supported yet: {text!r}")
     return dirhams, fils

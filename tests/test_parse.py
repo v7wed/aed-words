@@ -14,9 +14,15 @@ from aed_words.parse import AmountError, parse_amount
         ("125.0", (125, 0)),
         ("125.00", (125, 0)),
         ("007", (7, 0)),
+        ("125.5", (125, 50)),
+        ("125.50", (125, 50)),
+        ("0.05", (0, 5)),
+        ("0.5", (0, 50)),
+        ("999.99", (999, 99)),
+        ("0.00", (0, 0)),
     ],
 )
-def test_accepts_whole_dirhams(text: str, expected: tuple[int, int]) -> None:
+def test_accepts_amounts(text: str, expected: tuple[int, int]) -> None:
     assert parse_amount(text) == expected
 
 
@@ -35,7 +41,6 @@ def test_accepts_whole_dirhams(text: str, expected: tuple[int, int]) -> None:
         ("١٢٥", "not a valid amount"),
         ("1000", "not supported yet"),
         ("1,250", "not supported yet"),
-        ("125.50", "fils are not supported yet"),
     ],
 )
 def test_rejects_bad_or_unsupported_amounts(text: str, message: str) -> None:

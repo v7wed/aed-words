@@ -1,6 +1,6 @@
 import pytest
 
-from aed_words.arabic import DIRHAM, FILS, counted, number_words
+from aed_words.arabic import DIRHAM, FILS, amount_words, counted, number_words
 
 
 @pytest.mark.parametrize(
@@ -87,3 +87,20 @@ def test_counted_dirhams(n: int, expected: str) -> None:
 )
 def test_counted_fils(n: int, expected: str) -> None:
     assert counted(n, FILS) == expected
+
+
+@pytest.mark.parametrize(
+    ("dirhams", "fils", "expected"),
+    [
+        (125, 50, "مئة وخمسة وعشرون درهمًا وخمسون فلسًا"),
+        (0, 50, "خمسون فلسًا"),
+        (0, 0, "صفر درهم"),
+        (125, 0, "مئة وخمسة وعشرون درهمًا"),
+        (1, 1, "درهم واحد وفلس واحد"),
+        (2, 2, "درهمان وفلسان"),
+        (3, 5, "ثلاثة دراهم وخمسة فلوس"),
+        (999, 99, "تسعمئة وتسعة وتسعون درهمًا وتسعة وتسعون فلسًا"),
+    ],
+)
+def test_amount_words(dirhams: int, fils: int, expected: str) -> None:
+    assert amount_words(dirhams, fils) == expected
