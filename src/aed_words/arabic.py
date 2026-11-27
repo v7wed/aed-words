@@ -13,6 +13,7 @@ class Noun(NamedTuple):
 
 
 DIRHAM = Noun(singular="درهم", dual="درهمان", plural="دراهم", accusative="درهمًا")
+FILS = Noun(singular="فلس", dual="فلسان", plural="فلوس", accusative="فلسًا")
 
 ZERO = "صفر"
 ONES = ("", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة")
