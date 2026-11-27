@@ -1,4 +1,18 @@
-"""Write numbers in Arabic words."""
+"""Write numbers, and numbers with their counted noun, in Arabic words."""
+
+from typing import NamedTuple
+
+
+class Noun(NamedTuple):
+    """The forms of a masculine counted noun."""
+
+    singular: str
+    dual: str
+    plural: str
+    accusative: str
+
+
+DIRHAM = Noun(singular="درهم", dual="درهمان", plural="دراهم", accusative="درهمًا")
 
 ZERO = "صفر"
 ONES = ("", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة")
@@ -38,8 +52,30 @@ HUNDREDS = (
     "ثمانمئة",
     "تسعمئة",
 )
+# 200 before a noun drops its ن (iḍāfa): مئتا درهم.
+TWO_HUNDRED_BEFORE_NOUN = "مئتا"
 AND = "و"
 MAX_NUMBER = 999
+
+
+def counted(n: int, noun: Noun) -> str:
+    """Return n with its counted noun, e.g. 103 -> "مئة وثلاثة دراهم"."""
+    if n == 1:
+        return f"{noun.singular} {ONES[1]}"
+    if n == 2:
+        return noun.dual
+    if n == 200:
+        return f"{TWO_HUNDRED_BEFORE_NOUN} {noun.singular}"
+
+    # The noun agrees with the last part of the number.
+    last = n % 100
+    if 3 <= last <= 10:
+        form = noun.plural
+    elif last >= 11:
+        form = noun.accusative
+    else:  # 0, hundreds, and compounds ending in 1 or 2
+        form = noun.singular
+    return f"{number_words(n)} {form}"
 
 
 def number_words(n: int) -> str:

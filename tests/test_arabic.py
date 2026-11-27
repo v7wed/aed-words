@@ -1,6 +1,6 @@
 import pytest
 
-from aed_words.arabic import number_words
+from aed_words.arabic import DIRHAM, counted, number_words
 
 
 @pytest.mark.parametrize(
@@ -43,3 +43,31 @@ def test_number_words(n: int, expected: str) -> None:
 def test_number_words_rejects_out_of_range(n: int) -> None:
     with pytest.raises(ValueError, match="supports 0–999"):
         number_words(n)
+
+
+@pytest.mark.parametrize(
+    ("n", "expected"),
+    [
+        (0, "صفر درهم"),
+        (1, "درهم واحد"),
+        (2, "درهمان"),
+        (3, "ثلاثة دراهم"),
+        (10, "عشرة دراهم"),
+        (11, "أحد عشر درهمًا"),
+        (99, "تسعة وتسعون درهمًا"),
+        (100, "مئة درهم"),
+        (101, "مئة وواحد درهم"),
+        (102, "مئة واثنان درهم"),
+        (103, "مئة وثلاثة دراهم"),
+        (110, "مئة وعشرة دراهم"),
+        (111, "مئة وأحد عشر درهمًا"),
+        (125, "مئة وخمسة وعشرون درهمًا"),
+        (200, "مئتا درهم"),
+        (201, "مئتان وواحد درهم"),
+        (202, "مئتان واثنان درهم"),
+        (300, "ثلاثمئة درهم"),
+        (999, "تسعمئة وتسعة وتسعون درهمًا"),
+    ],
+)
+def test_counted_dirhams(n: int, expected: str) -> None:
+    assert counted(n, DIRHAM) == expected
