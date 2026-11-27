@@ -39,9 +39,9 @@ def test_number_words(n: int, expected: str) -> None:
     assert number_words(n) == expected
 
 
-@pytest.mark.parametrize("n", [-1, 1000])
+@pytest.mark.parametrize("n", [-1, 1_000_000_000])
 def test_number_words_rejects_out_of_range(n: int) -> None:
-    with pytest.raises(ValueError, match="supports 0–999"):
+    with pytest.raises(ValueError, match="supports 0–999,999,999"):
         number_words(n)
 
 
@@ -104,3 +104,62 @@ def test_counted_fils(n: int, expected: str) -> None:
 )
 def test_amount_words(dirhams: int, fils: int, expected: str) -> None:
     assert amount_words(dirhams, fils) == expected
+
+
+@pytest.mark.parametrize(
+    ("n", "expected"),
+    [
+        (1000, "ألف"),
+        (1001, "ألف وواحد"),
+        (2000, "ألفان"),
+        (2500, "ألفان وخمسمئة"),
+        (3000, "ثلاثة آلاف"),
+        (10_000, "عشرة آلاف"),
+        (11_000, "أحد عشر ألفًا"),
+        (100_000, "مئة ألف"),
+        (200_000, "مئتا ألف"),
+        (1_000_000, "مليون"),
+        (2_000_000, "مليونان"),
+        (3_000_000, "ثلاثة ملايين"),
+        (1_250_000, "مليون ومئتان وخمسون ألفًا"),
+        (
+            999_999_999,
+            "تسعمئة وتسعة وتسعون مليونًا وتسعمئة وتسعة وتسعون ألفًا وتسعمئة وتسعة وتسعون",
+        ),
+    ],
+)
+def test_number_words_thousands_and_millions(n: int, expected: str) -> None:
+    assert number_words(n) == expected
+
+
+@pytest.mark.parametrize(
+    ("n", "expected"),
+    [
+        (1000, "ألف درهم"),
+        (1001, "ألف وواحد درهم"),
+        (1002, "ألف واثنان درهم"),
+        (1003, "ألف وثلاثة دراهم"),
+        (1011, "ألف وأحد عشر درهمًا"),
+        (1200, "ألف ومئتا درهم"),
+        (1250, "ألف ومئتان وخمسون درهمًا"),
+        (2000, "ألفا درهم"),
+        (3000, "ثلاثة آلاف درهم"),
+        (11_000, "أحد عشر ألف درهم"),
+        (125_000, "مئة وخمسة وعشرون ألف درهم"),
+        (200_000, "مئتا ألف درهم"),
+        (1_000_000, "مليون درهم"),
+        (2_000_000, "مليونا درهم"),
+        (3_000_000, "ثلاثة ملايين درهم"),
+        (5_002_000, "خمسة ملايين وألفا درهم"),
+        (11_000_000, "أحد عشر مليون درهم"),
+        (
+            999_999_999,
+            (
+                "تسعمئة وتسعة وتسعون مليونًا وتسعمئة وتسعة وتسعون ألفًا"
+                " وتسعمئة وتسعة وتسعون درهمًا"
+            ),
+        ),
+    ],
+)
+def test_counted_dirhams_thousands_and_millions(n: int, expected: str) -> None:
+    assert counted(n, DIRHAM) == expected

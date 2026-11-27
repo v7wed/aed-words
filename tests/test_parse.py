@@ -39,8 +39,8 @@ def test_accepts_amounts(text: str, expected: tuple[int, int]) -> None:
         ("12,34", "not a valid amount"),
         ("1,,000", "not a valid amount"),
         ("١٢٥", "not a valid amount"),
-        ("1000", "not supported yet"),
-        ("1,250", "not supported yet"),
+        ("1000000000", "not supported yet"),
+        ("1,000,000,000", "not supported yet"),
     ],
 )
 def test_rejects_bad_or_unsupported_amounts(text: str, message: str) -> None:
